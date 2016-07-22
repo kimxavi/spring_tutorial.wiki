@@ -37,7 +37,8 @@ import org.springframework.core.io.ClassPathResource;
 
 public class MainApp {
    public static void main(String[] args) {
-//XmlBeanFactory() 를 사용하여 Bean을 생성하는 Factory 객체를 만든다. XmlBeanFactory() API는 설정파일에서 언급되는 모든 bean 객체의 생성과 초기화를 처리한다.
+//XmlBeanFactory() 를 사용하여 Bean을 생성하는 Factory 객체를 만든다.
+//XmlBeanFactory() API는 설정파일에서 언급되는 모든 bean 객체의 생성과 초기화를 처리한다.
 //ClassPathResource() API 를 써서 Bean 설정 파일을 CLASSPATH에서 로드한다.
 
       XmlBeanFactory factory = new XmlBeanFactory
