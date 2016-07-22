@@ -68,5 +68,59 @@ Beans.xml
 ### Spring ApplicationContext Container
 Application Context는 스프링의 좀 더 진보된 컨테이너이다. BeanFactory와 유사하게 bean의 정의를 로드하고, bean들을 연결하고, 요청에 따라 bean을 조제한다. 게다가 프로퍼티 파일로 부터 텍스트 메시지들을 분해하는 기능이나 관심있는 이벤트 리스너에 어플리케이션 이벤트를 발행하는 기능이 있다. 이 컨테이너는 org.springframework.context.ApplicationContext 인터페이스로 정의된다. ApplicationContext는 BeanFactory의 모든 기능을 포함한다. 일반적으로 BeanFactory 보다 권장된다.
 
-* FileSystemXmlApplicationContext
-  * 
+* FileSystemXmlApplicationContext : 이 컨테이너는 XML 파일로부터 Bean의 정의를 불러들인다. 생성자에 XML bean 설정 파일의 full 경로를 줘야한다.
+* ClassPathXmlApplicationContext : 위와 달리, CLASSPATH 에서 bean XML 설정 파일을 찾아낸다.
+* WebXmlApplicationContext : 웹 어플리케이션의 모든 객체 정의 파일들을 읽어들인다.
+
+FileSystemXmlApplicationContext 예시
+
+HelloWorld.java
+'''
+package com.tutorialspoint;
+
+public class HelloWorld {
+   private String message;
+
+   public void setMessage(String message){
+      this.message  = message;
+   }
+
+   public void getMessage(){
+      System.out.println("Your Message : " + message);
+   }
+}
+'''
+MainApp.java
+'''
+package com.tutorialspoint;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.FileSystemXmlApplicationContext;
+
+public class MainApp {
+   public static void main(String[] args) {
+
+      ApplicationContext context = new FileSystemXmlApplicationContext
+            ("C:/Users/ZARA/workspace/HelloSpring/src/Beans.xml");
+
+      HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
+      obj.getMessage();
+   }
+}
+'''
+
+beans.xml
+'''
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+   <bean id="helloWorld" class="com.tutorialspoint.HelloWorld">
+       <property name="message" value="Hello World!"/>
+   </bean>
+
+</beans>
+'''
