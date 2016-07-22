@@ -8,3 +8,7 @@
 ### Spring BeanFactory Container
 DI와 기본적인 지원을 제공하는 가장 간단한 컨테이너이다. org.springframework.beans.factory.BeanFactory 인터페이스로 정의된다. BeanFactory 와 BeanFactoryAware, InitializingBean, DisposableBean 같은 관련된 인터페이스 들은 이전 버전, 다른 많은 프레임워크와의 호환성을 위해 존재한다.
 
+가장 흔하게 사용되는 BeanFactory 구현체는 XmlBeanFactory 클래스 이다. 이 컨테이너는 XML 파일로 된 설정 메타데이터를 읽고 시스템이나 어플리케이션을 구성하는데 사용한다. BeanFactory는 보통 자원이 제한적인 곳에서 선호된다.
+
+
+
