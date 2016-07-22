@@ -66,3 +66,4 @@ Beans.xml
 ```
 
 ### Spring ApplicationContext Container
+Application Context는 스프링의 좀 더 진보된 컨테이너이다. BeanFactory와 유사하게 bean의 정의를 로드하고, bean들을 연결하고, 요청에 따라 bean을 조제한다. 게다가 
