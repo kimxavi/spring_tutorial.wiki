@@ -72,8 +72,6 @@ Application Context는 스프링의 좀 더 진보된 컨테이너이다. BeanFa
 * ClassPathXmlApplicationContext : 위와 달리, CLASSPATH 에서 bean XML 설정 파일을 찾아낸다.
 * WebXmlApplicationContext : 웹 어플리케이션의 모든 객체 정의 파일들을 읽어들인다.
 
-FileSystemXmlApplicationContext 예시
-
 HelloWorld.java
 ```
 package com.tutorialspoint;
@@ -103,13 +101,17 @@ public class MainApp {
       ApplicationContext context = new FileSystemXmlApplicationContext
             ("C:/Users/ZARA/workspace/HelloSpring/src/Beans.xml");
 
+//      ApplicationContext context = 
+//             new ClassPathXmlApplicationContext("Beans.xml");
+
       HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
       obj.getMessage();
    }
 }
+
 ```
 * C:/Users/ZARA/workspace/HelloSpring/src/Beans.xml 처럼 경로를 주는 점이 특이하다.
-
+* 
 beans.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
