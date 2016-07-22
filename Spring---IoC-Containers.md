@@ -111,7 +111,7 @@ public class MainApp {
 
 ```
 * C:/Users/ZARA/workspace/HelloSpring/src/Beans.xml 처럼 경로를 주는 점이 특이하다.
-* 
+
 beans.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
