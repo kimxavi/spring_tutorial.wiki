@@ -3,5 +3,6 @@
 컨테이너는 제공된 설정 메타 데이터를 읽음으로써 조립되고, 설정되고, 어떤 객체가 인스턴스화 되는지 등등의 지시를 가져옵니다. 설정 메타 데이터는 XML, Java 어노테이션 또는 자바 코드으로 표현됩니다. 스프링 IoC 컨테이너가 완전히 구성 되어지고 실행 가능한 시스템이나 응용 프로그램을 생성하기 위해 자바 POJO 클래스와 구성 메타 데이터를 사용합니다.
 
 ![](http://www.tutorialspoint.com/spring/images/spring_ioc_container.jpg)
+
 스프링은 두 가지 타입의 컨테이너를 제공합니다.
 * Spring BeanFactory Container
