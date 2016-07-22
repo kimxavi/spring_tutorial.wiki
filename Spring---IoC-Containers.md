@@ -37,17 +37,17 @@ import org.springframework.core.io.ClassPathResource;
 
 public class MainApp {
    public static void main(String[] args) {
-**//XmlBeanFactory() 를 사용하여 Bean을 생성하는 Factory 객체를 만든다.**
-**//XmlBeanFactory() API는 설정파일에서 언급되는 모든 bean 객체의 생성과 초기화를 처리한다.**
-**//ClassPathResource() API 를 써서 Bean 설정 파일을 CLASSPATH에서 로드한다.**
+//XmlBeanFactory() 를 사용하여 Bean을 생성하는 Factory 객체를 만든다.
+//XmlBeanFactory() API는 설정파일에서 언급되는 모든 bean 객체의 생성과 초기화를 처리한다.
+//ClassPathResource() API 를 써서 Bean 설정 파일을 CLASSPATH에서 로드한다.
 
       XmlBeanFactory factory = new XmlBeanFactory
                              (new ClassPathResource("Beans.xml"));
 
-**//생성된 BeanFactory 의 getBean() 을 사용해서 필요한 Bean 객체를 가져온다.**
-**//이 메소드는 실제 객체로 캐스팅 해야되는 객체를 bean ID를 사용하여 가져온다.**
+//생성된 BeanFactory 의 getBean() 을 사용해서 필요한 Bean 객체를 가져온다.
+//이 메소드는 실제 객체로 캐스팅 해야되는 객체를 bean ID를 사용하여 가져온다.
       HelloWorld obj = (HelloWorld) factory.getBean("helloWorld");
-**//가져온 객체를 사용한다.**
+//가져온 객체를 사용한다.
       obj.getMessage();
    }
 }
