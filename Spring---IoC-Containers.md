@@ -44,7 +44,10 @@ public class MainApp {
       XmlBeanFactory factory = new XmlBeanFactory
                              (new ClassPathResource("Beans.xml"));
 
+//생성된 BeanFactory 의 getBean() 을 사용해서 필요한 Bean 객체를 가져온다.
+//이 메소드는 실제 객체로 캐스팅 해야되는 객체를 bean ID를 사용하여 가져온다.
       HelloWorld obj = (HelloWorld) factory.getBean("helloWorld");
+//가져온 객체를 사용한다.
       obj.getMessage();
    }
 }
