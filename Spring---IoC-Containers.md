@@ -75,7 +75,7 @@ Application Context는 스프링의 좀 더 진보된 컨테이너이다. BeanFa
 FileSystemXmlApplicationContext 예시
 
 HelloWorld.java
-'''
+```
 package com.tutorialspoint;
 
 public class HelloWorld {
@@ -89,9 +89,9 @@ public class HelloWorld {
       System.out.println("Your Message : " + message);
    }
 }
-'''
+```
 MainApp.java
-'''
+```
 package com.tutorialspoint;
 
 import org.springframework.context.ApplicationContext;
@@ -107,10 +107,10 @@ public class MainApp {
       obj.getMessage();
    }
 }
-'''
+```
 
 beans.xml
-'''
+```
 <?xml version="1.0" encoding="UTF-8"?>
 
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -123,4 +123,4 @@ beans.xml
    </bean>
 
 </beans>
-'''
+```
