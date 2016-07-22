@@ -6,7 +6,5 @@
 
 스프링은 두 가지 타입의 컨테이너를 제공합니다.
 ### Spring BeanFactory Container
-DI와 기본적인 지원을 제공하는 가장 간단한 컨테이너이다.
-org.springframework.beans.factory.BeanFactory 인터페이스로 정의된다.
-BeanFactory 와 BeanFactoryAware, InitializingBean, DisposableBean 같은 관련된 인터페이스 들은 이전 버전, 다른 많은 프레임워크와의 호환성을 위해 존재한다.
+DI와 기본적인 지원을 제공하는 가장 간단한 컨테이너이다. org.springframework.beans.factory.BeanFactory 인터페이스로 정의된다. BeanFactory 와 BeanFactoryAware, InitializingBean, DisposableBean 같은 관련된 인터페이스 들은 이전 버전, 다른 많은 프레임워크와의 호환성을 위해 존재한다.
 
