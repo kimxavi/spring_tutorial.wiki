@@ -8,3 +8,10 @@
 * Introduction : Introduction는 새로운 메소드나 어트리뷰트를 이미 존재하는 클래스에 더해주는 것을 허락한다.
 * Target object : 하나 이상의 aspect들에 의해 Advice 가 작동할 객체. 이 객체는 항상 proxied object 이다. 또한, advised object로서 언급된다.
 * Weaving : Weaving은 다른 어플리케이션의 타입들과 aspect 들을 연결해주는 과정 또는 advised object를 만드는 객체이다. compile time, load time, 또는 runtime 에 마무리된다.
+### Types of Advice
+* before : 메소드 실행 전에 advice가 실행된다.
+* after : 이 것의 결과에 상관 없이 메소드 실행 후에 advice가 실행된다.
+* after-returning : 메소드가 성공적으로 실행 됐으면 메소드 실행 후에 advice가 실행된다.
+* after-throwing : 메소드에 예외가 발생 했으면 메소드 실행 후에 advice가 실행된다.
+* around : 메소드 호출 전후에 advice가 실행된다.
+### Custom Aspects Implementation
