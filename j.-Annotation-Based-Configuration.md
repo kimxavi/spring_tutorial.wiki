@@ -244,6 +244,164 @@ Beans.xml
 
 </beans>
 ```
+### @Autowired on Constructors
+@Autowired를 생성자에 적용할 수도 있다. XML 파일의 bean에 constructor-arg가 없을지라도 bean이 생성될 때 autowiring 된다. 
+
+TextEditor.java
+```
+package com.tutorialspoint;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class TextEditor {
+   private SpellChecker spellChecker;
+
+   @Autowired
+   public TextEditor(SpellChecker spellChecker){
+      System.out.println("Inside TextEditor constructor." );
+      this.spellChecker = spellChecker;
+   }
+
+   public void spellCheck(){
+      spellChecker.checkSpelling();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+   <context:annotation-config/>
+
+   <!-- Definition for textEditor bean without constructor-arg  -->
+   <bean id="textEditor" class="com.tutorialspoint.TextEditor">
+   </bean>
+
+   <!-- Definition for spellChecker bean -->
+   <bean id="spellChecker" class="com.tutorialspoint.SpellChecker">
+   </bean>
+
+</beans>
+```
+### @Autowired with (required=false) option
+기본적으로 @Autowired는 @Required 어노테이션과 유사하게 의존성이 요구됨을 의미한다. 그러나 @Autowired(required=false)를 줌으로써 이러한 기능을 꺼줄 수가 있다.
 
 ### @Qualifier
+동일한 유형의 하나 이상의 빈을 생성하고 그 프로퍼티 중 하나만을 wire 할 때의 상황이 있을 수 있다. 이러한 경우, 혼란을 없애기 위해서 정확히 bean을 명시함으로써 @Qualifier를 @Autowired와 함께 사용할 수 있다.
+
+Student.java
+```
+package com.tutorialspoint;
+
+public class Student {
+   private Integer age;
+   private String name;
+
+   public void setAge(Integer age) {
+      this.age = age;
+   }
+   
+   public Integer getAge() {
+      return age;
+   }
+
+   public void setName(String name) {
+      this.name = name;
+   }
+   
+   public String getName() {
+      return name;
+   }
+}
+```
+Profile.java
+```
+package com.tutorialspoint;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+
+public class Profile {
+   @Autowired
+   @Qualifier("student1")
+   private Student student;
+
+   public Profile(){
+      System.out.println("Inside Profile constructor." );
+   }
+
+   public void printAge() {
+      System.out.println("Age : " + student.getAge() );
+   }
+
+   public void printName() {
+      System.out.println("Name : " + student.getName() );
+   }
+}
+```
+MainApp.java
+```
+package com.tutorialspoint;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class MainApp {
+   public static void main(String[] args) {
+      ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml");
+
+      Profile profile = (Profile) context.getBean("profile");
+
+      profile.printAge();
+      profile.printName();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+   <context:annotation-config/>
+
+   <!-- Definition for profile bean -->
+   <bean id="profile" class="com.tutorialspoint.Profile">
+   </bean>
+
+   <!-- Definition for student1 bean -->
+   <bean id="student1" class="com.tutorialspoint.Student">
+      <property name="name"  value="Zara" />
+      <property name="age"  value="11"/>
+   </bean>
+
+   <!-- Definition for student2 bean -->
+   <bean id="student2" class="com.tutorialspoint.Student">
+      <property name="name"  value="Nuha" />
+      <property name="age"  value="2"/>
+   </bean>
+
+</beans>
+```
+PRINT
+```
+Inside Profile constructor.
+Age : 11
+Name : Zara
+```
+@Qualifier("student1")로 명시했기 때문에 bean id="student1"가 세팅되었다.
 ### JSR-250 Annotations
