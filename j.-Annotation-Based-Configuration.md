@@ -195,5 +195,55 @@ Beans.xml
 
 </beans>
 ```
+### @Autowired on Properties
+setter 메소드를 제거하고 프로퍼티에 @Autowired를 사용할 수 있다. autowired 프로퍼티의 값을 property를 사용하여 전달할 때, 스프링은 자동으로 프로퍼티를 할당하고 값이나 레퍼런스를 전달한다. 
+TextEditor.java
+```
+package com.tutorialspoint;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class TextEditor {
+   @Autowired
+   private SpellChecker spellChecker;
+
+   public TextEditor() {
+      System.out.println("Inside TextEditor constructor." );
+   }
+   
+   public SpellChecker getSpellChecker( ){
+      return spellChecker;
+   }
+   
+   public void spellCheck(){
+      spellChecker.checkSpelling();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+   <context:annotation-config/>
+
+   <!-- Definition for textEditor bean -->
+   <bean id="textEditor" class="com.tutorialspoint.TextEditor">
+   </bean>
+
+   <!-- Definition for spellChecker bean -->
+   <bean id="spellChecker" class="com.tutorialspoint.SpellChecker">
+   </bean>
+
+</beans>
+```
+
 ### @Qualifier
 ### JSR-250 Annotations
