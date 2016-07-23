@@ -107,4 +107,5 @@ String SQL = "CREATE TABLE Student( " +
 jdbcTemplateObject.execute( SQL );
 ```
 ### Spring JDBC Example
+
 ### SQL Stored Procedure in Spring
