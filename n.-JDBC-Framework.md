@@ -95,3 +95,16 @@ jdbcTemplateObject.update( SQL, new Object[]{"Zara", 10} );
 String SQL = "delete Student where id = ?";
 jdbcTemplateObject.update( SQL, new Object[]{20} );
 ```
+### Executing DDL Statements
+execute(...)를 사용해서 jdbcTemplate가 SQL statements or DDL statements를 실행할 수 있다.
+```
+String SQL = "CREATE TABLE Student( " +
+   "ID   INT NOT NULL AUTO_INCREMENT, " +
+   "NAME VARCHAR(20) NOT NULL, " +
+   "AGE  INT NOT NULL, " +
+   "PRIMARY KEY (ID));"
+
+jdbcTemplateObject.execute( SQL );
+```
+### Spring JDBC Example
+### SQL Stored Procedure in Spring
