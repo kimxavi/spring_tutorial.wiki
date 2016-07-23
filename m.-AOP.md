@@ -300,4 +300,40 @@ import org.aspectj.lang.annotation.Pointcut;
 @Pointcut("execution(* com.tutorialspoint.Student.getName(..))") 
 private void getname() {}
 ```
-* Declaring advices : 다섯개의 advice를 @{ADVICE-NAME}를 사용해서 선언할 수 있다. 
+* Declaring advices : 다섯개의 advice를 @{ADVICE-NAME}를 사용해서 선언할 수 있다.
+
+```
+@Before("businessService()")
+public void doBeforeTask(){
+ ...
+}
+
+@After("businessService()")
+public void doAfterTask(){
+ ...
+}
+
+@AfterReturning(pointcut = "businessService()", returning="retVal")
+public void doAfterReturnningTask(Object retVal){
+  // you can intercept retVal here.
+  ...
+}
+
+@AfterThrowing(pointcut = "businessService()", throwing="ex")
+public void doAfterThrowingTask(Exception ex){
+  // you can intercept thrown exception here.
+  ...
+}
+
+@Around("businessService()")
+public void doAroundTask(){
+ ...
+}
+```
+인라인 으로 설정할 수도 있다.
+```
+@Before("execution(* com.xyz.myapp.service.*.*(..))")
+public doBeforeTask(){
+ ...
+}
+```
