@@ -116,5 +116,84 @@ Property 'age' is required for bean 'student'
 위와 같이 바꿔준다.
 
 ### @Autowired
+@Autowired 어노테이션은 어디에,어떻게 autowiring이 성취되는지 좋은 제어를 제공한다. XML 설정파일의 property를 제거하고 @Autowired를 setter 메소드에 사용할 수 있다. 메소드에서 byType autowiring으로 작동한다.
+
+TextEditor.java
+```
+package com.tutorialspoint;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class TextEditor {
+   private SpellChecker spellChecker;
+
+   @Autowired
+   public void setSpellChecker( SpellChecker spellChecker ){
+      this.spellChecker = spellChecker;
+   }
+   public SpellChecker getSpellChecker( ) {
+      return spellChecker;
+   }
+   public void spellCheck() {
+      spellChecker.checkSpelling();
+   }
+}
+```
+SpellChecker.java
+```
+package com.tutorialspoint;
+
+public class SpellChecker {
+   public SpellChecker(){
+      System.out.println("Inside SpellChecker constructor." );
+   }
+
+   public void checkSpelling(){
+      System.out.println("Inside checkSpelling." );
+   }
+   
+}
+```
+MainApp.java
+```
+package com.tutorialspoint;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class MainApp {
+   public static void main(String[] args) {
+      ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml");
+
+      TextEditor te = (TextEditor) context.getBean("textEditor");
+
+      te.spellCheck();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+   <context:annotation-config/>
+
+   <!-- Definition for textEditor bean without constructor-arg  -->
+   <bean id="textEditor" class="com.tutorialspoint.TextEditor">
+   </bean>
+
+   <!-- Definition for spellChecker bean -->
+   <bean id="spellChecker" class="com.tutorialspoint.SpellChecker">
+   </bean>
+
+</beans>
+```
 ### @Qualifier
 ### JSR-250 Annotations
