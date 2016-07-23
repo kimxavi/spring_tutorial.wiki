@@ -110,6 +110,7 @@ ContextStoppedEvent Received
 
 ### Custom Events
 커스텀 이벤트를 발생시키기 위한 단계이다.
+
 1. 이벤트 클래스를 만든다. 그 다음 ApplicationEvent를 상속받은 CustomEvent를 만든다. 이 클래스는 반드시 ApplicationEvent로 부터 상속받은 기본 생성자를 정의해야한다. 
 2. 이벤트 클래스를 정의할 때, 다른 클래스로부터 이 것을 발생시킬 수 있다. ApplicationEventPublisherAware 를 상속받아 EventClassPublisher를 발생시켜보자. ApplicationEventPublisherAware를 상속 받았기 때문에 이벤트 발생자로써 컨테이너가 bean에 알리기 위해서 XML 설정 파일에 선언할 필요가 있다.
 3. ApplicationListener를 상속받은 EventClassHandler에 알림으로써 커스텀 이벤트를 처리하는 onApplicationEvent 메소드에서 발생된 이벤트를 처리한다.
