@@ -404,4 +404,105 @@ Age : 11
 Name : Zara
 ```
 @Qualifier("student1")로 명시했기 때문에 bean id="student1"가 세팅되었다.
+
 ### JSR-250 Annotations
+@PostConstruct, @PreDestroy, @Resource 어노테이션.
+### @PostConstruct and @PreDestroy Annotations
+bean의 설치, 분해 정의에서 우리는 간단히 init-method 와/또는 destroy-method를 선언했다. @PostConstruct와 @PreDestroy를 사용해서 해당 콜백들을 대체할 수가 있다.
+HelloWorld.java 
+```
+package com.tutorialspoint;
+import javax.annotation.*;
+
+public class HelloWorld {
+   private String message;
+
+   public void setMessage(String message){
+      this.message  = message;
+   }
+
+   public String getMessage(){
+      System.out.println("Your Message : " + message);
+      return message;
+   }
+   @PostConstruct
+   public void init(){
+      System.out.println("Bean is going through init.");
+   }
+   @PreDestroy
+   public void destroy(){
+      System.out.println("Bean will destroy now.");
+   }
+}
+```
+MainApp.java
+```
+package com.tutorialspoint;
+
+import org.springframework.context.support.AbstractApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class MainApp {
+   public static void main(String[] args) {
+
+      AbstractApplicationContext context = 
+                          new ClassPathXmlApplicationContext("Beans.xml");
+
+      HelloWorld obj = (HelloWorld) context.getBean("helloWorld");
+      obj.getMessage();
+      context.registerShutdownHook();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context-3.0.xsd">
+
+   <context:annotation-config/>
+
+   <bean id="helloWorld" 
+       class="com.tutorialspoint.HelloWorld"
+       init-method="init" destroy-method="destroy">
+       <property name="message" value="Hello World!"/>
+   </bean>
+
+</beans>
+```
+PRINT
+```
+Bean is going through init.
+Your Message : Hello World!
+Bean will destroy now.
+```
+
+### @Resource Annotation
+필드와 setter메소드에 @Resource를 사용할 수 있다. @Resource 어노테이션은 주입되어지는 bean의 이름으로 해석되어지는 name 어트리뷰트에셔 가져온다. by-name autowiring의 의미로 알 수 있다.
+```
+package com.tutorialspoint;
+
+import javax.annotation.Resource;
+
+public class TextEditor {
+   private SpellChecker spellChecker;
+
+   @Resource(name= "spellChecker")
+   public void setSpellChecker( SpellChecker spellChecker ){
+      this.spellChecker = spellChecker;
+   }
+   public SpellChecker getSpellChecker(){
+      return spellChecker;
+   }
+   public void spellCheck(){
+      spellChecker.checkSpelling();
+   }
+}
+```
+만약 'name'이 정확히 명시 돼있지 않다면, 기본 이름은 필드명이나 setter 메소드를 근원으로 한다. 필드에 있을 때 필드명을 가져온다. setter에 있을 때 bean 프로퍼티 이름을 가져온다.
