@@ -37,16 +37,17 @@ Long 타입 쿼리
 String SQL = "select count(*) from Student";
 long rowCount = jdbcTemplateObject.queryForLong( SQL );
 ```
-String 을 받는 쿼리
-```
-String SQL = "select name from Student where id = ?";
-String name = jdbcTemplateObject.queryForObject(SQL, new Object[]{10}, String.class);
-```
 변수를 bind해서 간단히 사용.
 ```
 String SQL = "select age from Student where id = ?";
 int age = jdbcTemplateObject.queryForInt(SQL, new Object[]{10});
 ```
+String 을 받는 쿼리
+```
+String SQL = "select name from Student where id = ?";
+String name = jdbcTemplateObject.queryForObject(SQL, new Object[]{10}, String.class);
+```
+
 객체를 받는 쿼리
 ```
 String SQL = "select * from Student where id = ?";
