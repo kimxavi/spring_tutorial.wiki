@@ -15,4 +15,250 @@
 * after-throwing : 메소드에 예외가 발생 했으면 메소드 실행 후에 advice가 실행된다.
 * around : 메소드 호출 전후에 advice가 실행된다.
 
-### Custom Aspects Implementation
+## Custom Aspects Implementation
+### XML Schema based
+이 섹션에선 aop 네임스페이스 태그를 사용하여 표현한다. spring-aop를 아래와 같이 import해줘야 한다.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xmlns:aop="http://www.springframework.org/schema/aop"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd 
+    http://www.springframework.org/schema/aop 
+    http://www.springframework.org/schema/aop/spring-aop-3.0.xsd ">
+
+   <!-- bean definition & AOP specific configuration -->
+
+</beans>
+```
+* Declaring an aspect : aop:aspect 요소를 사용하여 aspect는 선언된다. 그리고 bean은 ref를 사용해서 참조된다.
+```
+<aop:config>
+   <aop:aspect id="myAspect" ref="aBean">
+   ...
+   </aop:aspect>
+</aop:config>
+
+<bean id="aBean" class="...">
+...
+</bean>
+```
+* Declaring a pointcut : 포인트 컷은 다른 advice들로 실행되는 관심의 조인 포인트 (즉, 방법)를 결정하는 데 도움이됩니다. XML 기반 설정 파일로 작동할 때, pointcut 아래와 같이 정의한다.
+```
+<aop:config>
+   <aop:aspect id="myAspect" ref="aBean">
+
+   <aop:pointcut id="businessService"
+      expression="execution(* com.xyz.myapp.service.*.*(..))"/>
+   ...
+   </aop:aspect>
+</aop:config>
+
+<bean id="aBean" class="...">
+...
+</bean>
+```
+아래와 같이 Student의 getName() 메소드 실행에 정의할 수 있다.
+```
+<aop:config>
+   <aop:aspect id="myAspect" ref="aBean">
+
+   <aop:pointcut id="businessService"
+      expression="execution(* com.tutorialspoint.Student.getName(..))"/>
+   ...
+   </aop:aspect>
+</aop:config>
+
+<bean id="aBean" class="...">
+...
+</bean>
+```
+
+* Declaring advices : 다섯개의 advice들을 aop:aspect 내부에 aop:{ADVICE NAME}를 써서 선언했다.
+```
+<aop:config>
+   <aop:aspect id="myAspect" ref="aBean">
+      <aop:pointcut id="businessService"
+         expression="execution(* com.xyz.myapp.service.*.*(..))"/>
+
+      <!-- a before advice definition -->
+      <aop:before pointcut-ref="businessService" 
+         method="doRequiredTask"/>
+
+      <!-- an after advice definition -->
+      <aop:after pointcut-ref="businessService" 
+         method="doRequiredTask"/>
+
+      <!-- an after-returning advice definition -->
+      <!--The doRequiredTask method must have parameter named retVal -->
+      <aop:after-returning pointcut-ref="businessService"
+         returning="retVal"
+         method="doRequiredTask"/>
+
+      <!-- an after-throwing advice definition -->
+      <!--The doRequiredTask method must have parameter named ex -->
+      <aop:after-throwing pointcut-ref="businessService"
+         throwing="ex"
+         method="doRequiredTask"/>
+
+      <!-- an around advice definition -->
+      <aop:around pointcut-ref="businessService" 
+         method="doRequiredTask"/>
+   ...
+   </aop:aspect>
+</aop:config>
+
+<bean id="aBean" class="...">
+...
+</bean>
+```
+doRequiredTask 로 동일하게 할 수도 있고 다른 advice마다 다르게 메소드를 설정할 수 있다. 그 메소드들은 aspect 모듈의 한 부분으로 정의될 것이다.
+
+Logging.java
+```
+package com.tutorialspoint;
+
+public class Logging {
+
+   /** 
+    * This is the method which I would like to execute
+    * before a selected method execution.
+    */
+   public void beforeAdvice(){
+      System.out.println("Going to setup student profile.");
+   }
+
+   /** 
+    * This is the method which I would like to execute
+    * after a selected method execution.
+    */
+   public void afterAdvice(){
+      System.out.println("Student profile has been setup.");
+   }
+
+   /** 
+    * This is the method which I would like to execute
+    * when any method returns.
+    */
+   public void afterReturningAdvice(Object retVal){
+      System.out.println("Returning:" + retVal.toString() );
+   }
+
+   /**
+    * This is the method which I would like to execute
+    * if there is an exception raised.
+    */
+   public void AfterThrowingAdvice(IllegalArgumentException ex){
+      System.out.println("There has been an exception: " + ex.toString());   
+   }
+   
+}
+```
+Student.java
+```
+package com.tutorialspoint;
+
+public class Student {
+   private Integer age;
+   private String name;
+
+   public void setAge(Integer age) {
+      this.age = age;
+   }
+   public Integer getAge() {
+	  System.out.println("Age : " + age );
+      return age;
+   }
+
+   public void setName(String name) {
+      this.name = name;
+   }
+   public String getName() {
+      System.out.println("Name : " + name );
+      return name;
+   }
+   
+   public void printThrowException(){
+	   System.out.println("Exception raised");
+       throw new IllegalArgumentException();
+   }
+}
+```
+MainApp.java
+```
+package com.tutorialspoint;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class MainApp {
+   public static void main(String[] args) {
+      ApplicationContext context = 
+             new ClassPathXmlApplicationContext("Beans.xml");
+
+      Student student = (Student) context.getBean("student");
+
+      student.getName();
+      student.getAge();
+      
+      student.printThrowException();
+   }
+}
+```
+Beans.xml
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xmlns:aop="http://www.springframework.org/schema/aop"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans-3.0.xsd 
+    http://www.springframework.org/schema/aop 
+    http://www.springframework.org/schema/aop/spring-aop-3.0.xsd ">
+
+   <aop:config>
+      <aop:aspect id="log" ref="logging">
+         <aop:pointcut id="selectAll" 
+         expression="execution(* com.tutorialspoint.*.*(..))"/>
+         <aop:before pointcut-ref="selectAll" method="beforeAdvice"/>
+         <aop:after pointcut-ref="selectAll" method="afterAdvice"/>
+         <aop:after-returning pointcut-ref="selectAll" 
+                              returning="retVal"
+                              method="afterReturningAdvice"/>
+         <aop:after-throwing pointcut-ref="selectAll" 
+                             throwing="ex"
+                             method="AfterThrowingAdvice"/>
+      </aop:aspect>
+   </aop:config>
+
+   <!-- Definition for student bean -->
+   <bean id="student" class="com.tutorialspoint.Student">
+      <property name="name"  value="Zara" />
+      <property name="age"  value="11"/>      
+   </bean>
+
+   <!-- Definition for logging aspect -->
+   <bean id="logging" class="com.tutorialspoint.Logging"/> 
+      
+</beans>
+```
+PRINT
+```
+Going to setup student profile.
+Name : Zara
+Student profile has been setup.
+Returning:Zara
+Going to setup student profile.
+Age : 11
+Student profile has been setup.
+Returning:11
+Going to setup student profile.
+Exception raised
+Student profile has been setup.
+There has been an exception: java.lang.IllegalArgumentException
+.....
+other exception content
+```
+
+### @AspectJ based
