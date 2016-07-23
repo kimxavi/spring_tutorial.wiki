@@ -16,3 +16,6 @@ Spring 2.5 부터 dependency injection 을 어노테이션을 이용해서 설�
 ```
 context:annotation-config 가 설정되면, 코드의 어노테이션을 자동으로 찾아준다.
 ### @ Required
+### @Autowired
+### @Qualifier
+### JSR-250 Annotations
