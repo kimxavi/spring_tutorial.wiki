@@ -286,4 +286,18 @@ XML 설정 파일엔
 </bean>
 ```
 * Declaring a pointcut : @AspectJ 일 때 두 가지 부분으로 나뉜다.
-  * 
+  * pointcut expression 는 정확히 관심 있는 메소드를 결정한다.
+  * pointcut signature  는 이름과 몇몇의 인자로 구성된다. 실제 몸체는 상관 없다. 실제로 비어있다.
+```
+import org.aspectj.lang.annotation.Pointcut;
+
+@Pointcut("execution(* com.xyz.myapp.service.*.*(..))") // expression 
+private void businessService() {}  // signature
+```
+```
+import org.aspectj.lang.annotation.Pointcut;
+
+@Pointcut("execution(* com.tutorialspoint.Student.getName(..))") 
+private void getname() {}
+```
+* Declaring advices : 다섯개의 advice를 @{ADVICE-NAME}를 사용해서 선언할 수 있다. 
