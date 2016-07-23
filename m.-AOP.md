@@ -263,4 +263,27 @@ There has been an exception: java.lang.IllegalArgumentException
 other exception content
 ```
 
-### @AspectJ based
+### @AspectJ Based AOP with Spring
+@AspectJ 는 Java 5 어노테이션과 함께 자바 클래스의 일반적인 aspect 선언 방법이다. @AspectJ는 아래와 같이 XML 설정 파일에 요소를 넣음으로써 사용 가능하다.
+```
+<aop:aspectj-autoproxy/>
+```
+* Declaring an aspect : Aspects 클래스들은 @Aspect가 어노테이트 됐을 뿐 다른 클래스들과 똑같다.
+```
+package org.xyz;
+
+import org.aspectj.lang.annotation.Aspect;
+
+@Aspect
+public class AspectModule {
+
+}
+```
+XML 설정 파일엔 
+```
+<bean id="myAspect" class="org.xyz.AspectModule">
+   <!-- configure properties of aspect here as normal -->
+</bean>
+```
+* Declaring a pointcut : @AspectJ 일 때 두 가지 부분으로 나뉜다.
+  * 
