@@ -28,4 +28,14 @@
 
 Declarative 트랜잭션이 Programmatic 보다 덜 유연하더라도 더 선호된다. crosscutting 관심사로써 declarative 트랜잭션 관리는 AOP 접근과 함께 모듈화된다. 스프링은 스프링 AOP 프레임워크를 통해서 Declarative 트랜잭션 관리를 지원한다.
 
+### Declarative Transaction Management
+
+Declarative 트랜잭션 관리 접근은 소스에 하드코딩을 대신해 설정의 도움으로 트랜잭션을 관리하도록 해준다. 이 것이 의미하는 것은 트랜잭션 관리를 비즈니스 코드와 분리할 수 있다는 것이다. 어노테이션이나 XML 설정을 사용해서 트랜잭션을 관리한다. bean 설정에 트랜잭션일 메소드를 명시해준다. 
+
+1. tx:advice 태그를 사용한다. 이것은 트랜잭션 처리 advice 를 생성하고 이와 동시에 트랜잭션으로 만들고 트랜잭션 advice를 참조하는 모든 메소드를 매치해서 pointcut를 정의한다.
+2. 만약 메소드 이름이 트랜잭션 설정에 포함되어 있다면, 생성된 advice에 메소드 호출 전에 트랜잭션이 실행될 것이다. 
+3. 대상 메소드는 try/catch 블록 안에서 실행되어진다.
+4. 만약 일반적으로 메소드가 끝나면 AOP advice는 트랜잭션을 성공적으로 commit 할 것이다. 아니면 rollback을 실행한다.
+
+
  
