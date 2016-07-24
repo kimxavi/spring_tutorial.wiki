@@ -293,3 +293,6 @@ PRINT
 Created Name = Zara, Age = 11
 Exception in thread "main" java.lang.RuntimeException: simulate Error condition
 ```
+
+throw new RuntimeException를 제거하면 트랜잭션이 완료되고 데이터가 들어간다.
+
