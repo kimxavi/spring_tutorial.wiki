@@ -25,3 +25,7 @@
 
 * Programmatic : 이것은 프로그래밍인 도움으로 트랜잭션을 관리하는 것을 의미한다. 이것은 유연적이나 유지보수가 힘들다.
 * Declarative : 이것이 의미하는 것은 트랜잭션 관리를 비즈니스 코드와 분리하는 것 이다. 어노테이션과 XML 설정 파일로 트랜잭션을 관리한다.
+
+Declarative 트랜잭션이 Programmatic 보다 덜 유연하더라도 더 선호된다. crosscutting 관심사로써 declarative 트랜잭션 관리는 AOP 접근과 함께 모듈화된다. 스프링은 스프링 AOP 프레임워크를 통해서 Declarative 트랜잭션 관리를 지원한다.
+
+ 
