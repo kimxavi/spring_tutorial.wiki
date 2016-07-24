@@ -37,6 +37,7 @@ Declarative 트랜잭션 관리 접근은 소스에 하드코딩을 대신해 �
 3. 대상 메소드는 try/catch 블록 안에서 실행되어진다.
 4. 만약 일반적으로 메소드가 끝나면 AOP advice는 트랜잭션을 성공적으로 commit 할 것이다. 아니면 rollback을 실행한다.
 
+### Declarative Example
 ```
 CREATE TABLE Student(
    ID   INT NOT NULL AUTO_INCREMENT,
