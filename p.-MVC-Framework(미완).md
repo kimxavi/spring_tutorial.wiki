@@ -5,7 +5,9 @@
 
 ### The DispatcherServlet
 스프링 웹 MVC 프레임워크는 모든 HTTP 요청과 응답을 다루는 DispatcherServlet 으로 디자인된다. 아래 그림 참조.
+
 ![](http://www.tutorialspoint.com/spring/images/spring_dispatcherservlet.png)
+
 DispatcherServlet을 수신하는 HTTP 요청에 대응하는 이벤트의 순서는 다음과 같다.
 1. HTTP 요청을 받은 후, DispatcherServlet는 적합한 Controller에 요청을 보내기 위해서 HandlerMapping를 찾는다.
 2. Controller는 요청을 받고 GET/POST 메소드가 사용되어있는 적절한 서비스 메소드를 호출한다. 서비스 메소드는 정의된 비즈니스 로직을 기반으로 모델 데이터를 세팅한고 뷰 이름을 DispatcherServlet에 반환한다.
