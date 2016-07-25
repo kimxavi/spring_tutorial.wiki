@@ -13,3 +13,4 @@ Java Persistence API는 데이터베이스의 방대한 양의 데이터를 영�
 
 ![](http://www.tutorialspoint.com/jpa/images/jpa_provider.png)
 
+
